@@ -1,25 +1,8 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import ProjectCard from '../components/ProjectCard.astro';
+import { currentProjects, earlierProjects } from '../data/projects';
 
-const projects = [
-  {
-    title: 'Waterless Solar Panel Cleaning Robot',
-    description: 'Designed and built a solar panel cleaning robot that operates without water, intended for use in drought-prone areas. Presented the robot and findings at the Ventura County Science Fair, winning Best Engineering Project and a $500 scholarship from Cal-NRG.',
-    tags: ['Mechanical Design', 'SolidWorks', 'Renewable Energy', 'Team Leadership'],
-  },
-  {
-    title: 'Solar Autoclave for Off-Grid Surgical Sterilization',
-    description: 'Researched solar-powered autoclaves as a way to reduce surgical site infections in off-grid areas of Africa. Co-authored a research paper and delivered a 12-minute group presentation with oral defense, as part of a 3-person research team.',
-    tags: ['Research', 'Renewable Energy', 'Public Health', 'Presentations'],
-  },
-  {
-    title: 'Winter AI',
-    description: 'A project a day over winter break to learn how to build with AI: a model comparison, a training log parser, and an engine-calculation agent with an interactive 3D engine.',
-    tags: ['Python', 'Claude API', 'AI Agents'],
-    github: 'https://github.com/bgarderes/winter-ai',
-  },
-];
 ---
 
 <Layout title="Projects — Baptiste Garderes" description="Engineering projects by Baptiste Garderes">
@@ -27,8 +10,13 @@ const projects = [
     <div class="container">
       <h1>Projects</h1>
       <p class="sub">A collection of things I've built — software, hardware, and everything in between.</p>
+      <h2>Current projects</h2>
       <div class="grid">
-        {projects.map(p => <ProjectCard {...p} />)}
+        {currentProjects.map(p => <ProjectCard {...p} />)}
+      </div>
+      <h2>Earlier projects</h2>
+      <div class="grid">
+        {earlierProjects.map(p => <ProjectCard {...p} />)}
       </div>
     </div>
   </section>
@@ -39,5 +27,7 @@ const projects = [
   .container { max-width: 1100px; margin: 0 auto; }
   h1 { font-size: 2.5rem; font-weight: 800; letter-spacing: -0.03em; margin-bottom: 0.75rem; }
   .sub { color: var(--muted); font-size: 1rem; margin-bottom: 3rem; }
+  h2 { font-size: 1.5rem; font-weight: 700; margin-bottom: 1.5rem; }
+  .grid + h2 { margin-top: 3.5rem; }
   .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1.25rem; }
 </style>

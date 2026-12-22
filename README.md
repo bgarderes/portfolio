@@ -22,6 +22,7 @@ npm run dev
 | Path | What it is |
 |---|---|
 | `src/pages/` | Home, Projects and About pages |
+| `src/data/projects.ts` | Project list used by the Home and Projects pages |
 | `src/components/ProjectCard.astro` | Card used for each project |
 | `src/layouts/Layout.astro` | Shared navigation, footer and theme |
 | `.github/workflows/deploy.yml` | Build and deploy to GitHub Pages |
