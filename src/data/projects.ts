@@ -4,7 +4,6 @@ export interface Project {
   tags: string[];
   github?: string;
   demo?: string;
-  featured?: boolean;
 }
 
 const winterAi = 'https://github.com/bgarderes/winter-ai/tree/main';
@@ -14,14 +13,13 @@ export const currentProjects: Project[] = [
     title: 'Helios',
     description: 'A private live map of Southern California that brings free public data into one view: flights, earthquakes, traffic cameras, road closures, wildfires, air quality and rain radar, with phone alerts for saved places. In progress.',
     tags: ['TypeScript', 'Node.js', 'MapLibre', 'Cloudflare Workers'],
-    featured: true,
   },
   {
     title: 'Engine Agent',
     description: 'An AI agent that answers questions about a VW/Audi 1.8 engine with an 82 mm overbore. Claude picks the formula and Python does the math. Includes an interactive 3D model of the engine.',
     tags: ['Python', 'Claude API', 'AI Agents', 'Engines'],
     github: `${winterAi}/day03-engine-agent`,
-    featured: true,
+    demo: 'engine/',
   },
   {
     title: 'Training Log Parser',
@@ -47,7 +45,6 @@ export const earlierProjects: Project[] = [
     title: 'Waterless Solar Panel Cleaning Robot',
     description: 'Designed and built a solar panel cleaning robot that operates without water, intended for use in drought-prone areas. Presented the robot and findings at the Ventura County Science Fair, winning Best Engineering Project and a $500 scholarship from Cal-NRG.',
     tags: ['Mechanical Design', 'SolidWorks', 'Renewable Energy', 'Team Leadership'],
-    featured: true,
   },
   {
     title: 'Solar Autoclave for Off-Grid Surgical Sterilization',
@@ -55,5 +52,3 @@ export const earlierProjects: Project[] = [
     tags: ['Research', 'Renewable Energy', 'Public Health', 'Presentations'],
   },
 ];
-
-export const featuredProjects = [...currentProjects, ...earlierProjects].filter(p => p.featured);

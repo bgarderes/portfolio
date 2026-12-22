@@ -2,18 +2,18 @@
 import Layout from '../layouts/Layout.astro';
 ---
 
-<Layout title="About — Baptiste Garderes" description="About Baptiste Garderes">
+<Layout title="About - Baptiste Garderes" description="Mechanical engineering student, runner and founder of Speed Engineering at UC Riverside.">
   <section class="page">
-    <div class="container">
-      <h1>About me</h1>
+    <div class="wrap container">
+      <h1 class="display">About me</h1>
 
       <div class="bio">
         <div class="text">
           <p>
-            Hi, I'm <strong>Baptiste Garderes</strong> — a Mechanical Engineering major at the University of California, Riverside (Class of 2027) and a student athlete on the Cross Country and Track & Field teams.
+            Hi, I'm <strong>Baptiste Garderes</strong>, a Mechanical Engineering major at the University of California, Riverside (Class of 2027) and a student athlete on the Cross Country and Track & Field teams.
           </p>
           <p>
-            My engineering background started in high school as a student researcher at The Center for Advanced Studies and Research, where I worked on solar-powered hardware projects — including a waterless solar panel cleaning robot that won Best Engineering Project at the Ventura County Science Fair.
+            My engineering background started in high school as a student researcher at The Center for Advanced Studies and Research, where I worked on solar-powered hardware projects, including a waterless solar panel cleaning robot that won Best Engineering Project at the Ventura County Science Fair.
           </p>
           <p>
             At UCR, I founded Speed Engineering, an engineering club on campus. I also serve as an Academic Intervention Peer Mentor, helping first-year and transfer students build study systems and navigate campus resources, and I'm a member of the NCAA Student Athlete Advisory Committee (SAAC).
@@ -54,9 +54,9 @@ import Layout from '../layouts/Layout.astro';
       <div class="section">
         <h2>Honors &amp; Awards</h2>
         <ul class="awards">
-          <li>1st Place Award in Engineering — Ventura County Science Fair (2023)</li>
-          <li>"See the Future" Award — Cal-NRG (2023)</li>
-          <li>SolidWorks Associate – Mechanical Design certification (Dassault Systèmes, 2023)</li>
+          <li>1st Place Award in Engineering, Ventura County Science Fair (2023)</li>
+          <li>"See the Future" Award, Cal-NRG (2023)</li>
+          <li>SolidWorks Associate, Mechanical Design certification (Dassault Systèmes, 2023)</li>
         </ul>
       </div>
 
@@ -73,27 +73,14 @@ import Layout from '../layouts/Layout.astro';
 </Layout>
 
 <style>
-  .page { padding: 4rem 2rem 6rem; }
-  .container { max-width: 760px; margin: 0 auto; display: flex; flex-direction: column; gap: 3rem; }
-
-  h1 { font-size: 2.5rem; font-weight: 800; letter-spacing: -0.03em; }
-
-  .bio .text { display: flex; flex-direction: column; gap: 1rem; }
-  .bio p { color: var(--muted); line-height: 1.8; font-size: 1rem; }
-  .bio strong { color: var(--text); }
-
-  .section { display: flex; flex-direction: column; gap: 1.25rem; }
-  h2 { font-size: 1.25rem; font-weight: 700; color: var(--text); }
-
-  .skills-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 1.5rem; }
-  .skill-group h3 { font-size: 0.85rem; font-weight: 600; color: var(--accent); margin-bottom: 0.5rem; text-transform: uppercase; letter-spacing: 0.06em; }
-  .skill-group ul { list-style: none; display: flex; flex-direction: column; gap: 0.4rem; }
-  .skill-group li { color: var(--muted); font-size: 0.9rem; }
-
-  .links { list-style: none; display: flex; gap: 1.5rem; }
-  .links a { color: var(--accent); text-decoration: none; font-size: 0.95rem; }
-  .links a:hover { text-decoration: underline; }
-
-  .awards { list-style: none; display: flex; flex-direction: column; gap: 0.5rem; }
-  .awards li { color: var(--muted); font-size: 0.9rem; line-height: 1.6; }
+  .page { padding-block: clamp(56px, 8vw, 96px); }
+  .text { display: grid; gap: 1.1em; max-width: 820px; margin-top: 32px; font-size: clamp(1.19rem, 2vw, 1.5rem); line-height: 1.42; }
+  .section { display: grid; grid-template-columns: 1fr 3fr; gap: 20px 48px; margin-top: 56px; padding-top: 36px; border-top: 1px solid var(--line); }
+  h2 { font-size: 1.6rem; line-height: 1.15; }
+  .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 28px; }
+  h3 { font-size: 1.06rem; letter-spacing: -0.02em; margin-bottom: 10px; }
+  .skill-group li { color: var(--muted); margin-top: 6px; }
+  .awards { display: grid; gap: 12px; }
+  .links { display: flex; flex-wrap: wrap; gap: 12px 28px; }
+  @media (max-width: 760px) { .section { grid-template-columns: 1fr; } }
 </style>

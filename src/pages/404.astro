@@ -1,0 +1,16 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout title="Page not found - Baptiste Garderes">
+  <div class="wrap page">
+    <h1 class="title">This page doesn't exist.</h1>
+    <p class="lead">The link may be old, or the address may have a typo.</p>
+    <a class="button" href={import.meta.env.BASE_URL}>Go to the home page</a>
+  </div>
+</Layout>
+
+<style>
+  .page { text-align: center; padding-block: clamp(96px, 16vw, 200px); }
+  .lead { margin: 16px 0 28px; }
+</style>

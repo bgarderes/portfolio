@@ -2,32 +2,26 @@
 import Layout from '../layouts/Layout.astro';
 import ProjectCard from '../components/ProjectCard.astro';
 import { currentProjects, earlierProjects } from '../data/projects';
-
 ---
 
-<Layout title="Projects — Baptiste Garderes" description="Engineering projects by Baptiste Garderes">
-  <section class="page">
-    <div class="container">
-      <h1>Projects</h1>
-      <p class="sub">A collection of things I've built — software, hardware, and everything in between.</p>
-      <h2>Current projects</h2>
-      <div class="grid">
-        {currentProjects.map(p => <ProjectCard {...p} />)}
-      </div>
-      <h2>Earlier projects</h2>
-      <div class="grid">
-        {earlierProjects.map(p => <ProjectCard {...p} />)}
-      </div>
-    </div>
-  </section>
+<Layout title="Projects - Baptiste Garderes" description="Hardware, software and AI projects by Baptiste Garderes.">
+  <div class="wrap page">
+    <h1 class="display">Projects</h1>
+    <p class="lead">Things I've built, from solar hardware to AI agents.</p>
+    <section>
+      <h2>Current</h2>
+      {currentProjects.map(p => <ProjectCard {...p} />)}
+    </section>
+    <section>
+      <h2>Earlier</h2>
+      {earlierProjects.map(p => <ProjectCard {...p} />)}
+    </section>
+  </div>
 </Layout>
 
 <style>
-  .page { padding: 4rem 2rem 6rem; }
-  .container { max-width: 1100px; margin: 0 auto; }
-  h1 { font-size: 2.5rem; font-weight: 800; letter-spacing: -0.03em; margin-bottom: 0.75rem; }
-  .sub { color: var(--muted); font-size: 1rem; margin-bottom: 3rem; }
-  h2 { font-size: 1.5rem; font-weight: 700; margin-bottom: 1.5rem; }
-  .grid + h2 { margin-top: 3.5rem; }
-  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1.25rem; }
+  .page { padding-block: clamp(56px, 8vw, 96px) 72px; }
+  .lead { margin-top: 14px; }
+  section { margin-top: clamp(56px, 8vw, 88px); }
+  h2 { font-size: clamp(1.75rem, 3.4vw, 2.5rem); margin-bottom: 28px; }
 </style>

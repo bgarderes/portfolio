@@ -1,89 +1,186 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import ProjectCard from '../components/ProjectCard.astro';
-import { featuredProjects } from '../data/projects';
 
 const base = import.meta.env.BASE_URL;
-
+const code = 'https://github.com/bgarderes/winter-ai/tree/main';
+const parsed = [
+  ['Distance', '10 mi'],
+  ['Pace', '6:50 /mi'],
+  ['Type', 'Easy'],
+  ['Recovery', 'Normatec'],
+];
 ---
 
 <Layout>
   <section class="hero">
-    <div class="hero-inner">
-      <p class="eyebrow">Hey, I'm Baptiste 👋</p>
-      <h1>Mechanical engineering student<br /><span>building things that matter.</span></h1>
-      <p class="sub">Mechanical Engineering major at UC Riverside and student athlete. I build hardware, software and AI tools, from solar-powered machines to live maps and engine calculators.</p>
-      <div class="cta">
-        <a href={`${base}projects`} class="btn-primary">View projects</a>
-        <a href="https://github.com/bgarderes" target="_blank" rel="noopener" class="btn-ghost">GitHub</a>
+    <div class="wrap">
+      <h1 class="display">Building things that&nbsp;matter.</h1>
+      <p class="lead">I'm Baptiste, a mechanical engineering student and athlete at UC Riverside. I make hardware, software and AI tools.</p>
+      <div class="actions">
+        <a class="button" href={`${base}projects/`}>See the projects</a>
+        <a class="more" href={`${base}about/`}>About me</a>
       </div>
     </div>
-    <div class="hero-bg"></div>
+    <div class="engine">
+      <img src={`${base}engine.webp`} fetchpriority="high" alt="3D model of a four-cylinder engine showing its pistons, crankshaft, valves and timing belt" width="1600" height="1000" />
+    </div>
   </section>
 
-  <section class="featured">
-    <div class="container">
-      <h2>Featured projects</h2>
-      <div class="grid">
-        {featuredProjects.map(p => <ProjectCard {...p} />)}
+  <section class="agent">
+    <div class="wrap split">
+      <div>
+        <h2 class="title">An engine you can&nbsp;question.</h2>
+        <p class="lead">Engine Agent answers questions about a VW/Audi 1.8 with an 82&nbsp;mm overbore. Claude picks the formula. Python does the math.</p>
+        <div class="actions">
+          <a class="more" href={`${base}engine/`}>Explore the engine in 3D</a>
+          <a class="more" href={`${code}/day03-engine-agent`}>View the code</a>
+        </div>
       </div>
-      <div class="see-all">
-        <a href={`${base}projects`}>See all projects →</a>
+      <dl class="figures">
+        <div><dt>Stock, 81 mm bore</dt><dd>1,780.9 <small>cc</small></dd></div>
+        <div><dt>Overbore, 82 mm</dt><dd>1,825.1 <small>cc</small></dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="tiles wrap" aria-label="More projects">
+    <article class="tile helios rise">
+      <div class="copy">
+        <h2 class="title">Helios</h2>
+        <p class="lead">Southern California, live on one map. Flights, earthquakes, wildfires, road closures, air quality and rain radar, with phone alerts for the places I care about.</p>
+        <p class="status">Private project, in progress</p>
       </div>
+      <svg viewBox="0 0 520 420" aria-hidden="true" fill="none">
+        <g stroke="#fff" stroke-opacity=".13">
+          {[40, 80, 120, 160, 200, 240].map(r => <circle cx="300" cy="230" r={r} />)}
+        </g>
+        <path d="M20 330C120 180 260 90 500 70" stroke="#64d2ff" stroke-width="2" stroke-dasharray="2 9" stroke-linecap="round" />
+        <path d="M60 60C190 130 330 260 480 370" stroke="#64d2ff" stroke-width="2" stroke-dasharray="2 9" stroke-linecap="round" />
+        <circle class="pulse" cx="300" cy="230" r="14" stroke="#ff9f0a" stroke-width="2" />
+        <circle cx="300" cy="230" r="7" fill="#ff9f0a" />
+        <circle cx="184" cy="160" r="5" fill="#ff453a" /><circle cx="392" cy="306" r="5" fill="#ff453a" />
+        <circle cx="246" cy="334" r="4" fill="#30d158" /><circle cx="420" cy="176" r="4" fill="#30d158" />
+        <path d="m0-11 4 9 9 5v3l-9-2-1 6 3 2v2l-6-1-6 1v-2l3-2-1-6-9 2V3l9-5z" fill="#fff" transform="translate(236 143) rotate(58)" />
+        <path d="m0-11 4 9 9 5v3l-9-2-1 6 3 2v2l-6-1-6 1v-2l3-2-1-6-9 2V3l9-5z" fill="#fff" transform="translate(396 304) rotate(132) scale(.9)" />
+      </svg>
+    </article>
+
+    <article class="tile rise">
+      <h2>Running notes in. Clean data out.</h2>
+      <p>Training Log Parser reads the way I actually write, then checks every value.</p>
+      <div class="parse">
+        <blockquote>10 mi easy ~6:50s, legs heavy, Normatec after</blockquote>
+        <dl>{parsed.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
+      </div>
+      <a class="more" href={`${code}/day02-training-log-parser`}>View the code</a>
+    </article>
+
+    <article class="tile rise">
+      <h2>Three models. Same five questions.</h2>
+      <p>Model Shootout compares Claude models on engine theory by answer, speed and cost.</p>
+      <div class="matrix" aria-hidden="true">
+        {['Haiku', 'Sonnet', 'Opus'].map(m => <div><span>{m}</span>{[1, 2, 3, 4, 5].map(() => <i />)}</div>)}
+      </div>
+      <a class="more" href={`${code}/day01-model-shootout`}>View the code</a>
+    </article>
+
+    <article class="tile solar rise">
+      <h2 class="title">Clean solar panels. Not&nbsp;a&nbsp;drop of&nbsp;water.</h2>
+      <p class="lead">A panel-cleaning robot for drought-prone places. It won Best Engineering Project at the Ventura County Science Fair.</p>
+      <a class="more" href={`${base}projects/`}>See all projects</a>
+    </article>
+  </section>
+
+  <section class="contact wrap">
+    <h2 class="title">Let's build something.</h2>
+    <div class="actions">
+      <a class="button" href="mailto:baptistegarderes@gmail.com">Email me</a>
+      <a class="more" href="https://www.linkedin.com/in/baptistegarderes">LinkedIn</a>
     </div>
   </section>
 </Layout>
 
+<script>
+  // Swap the still image for the live engine once the page has settled.
+  const box = document.querySelector<HTMLElement>('.engine')!;
+  const saveData = (navigator as any).connection?.saveData;
+  if (!saveData && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const start = () => {
+      const frame = document.createElement('iframe');
+      frame.src = `${import.meta.env.BASE_URL}engine/?embed`;
+      frame.title = 'Engine animation';
+      frame.tabIndex = -1;
+      frame.setAttribute('aria-hidden', 'true');
+      addEventListener('message', (e) => {
+        if (e.origin === location.origin && e.source === frame.contentWindow && e.data === 'engine-ready') box.classList.add('live');
+      });
+      box.append(frame);
+    };
+    if (document.readyState === 'complete') start();
+    else addEventListener('load', start, { once: true });
+  }
+</script>
+
 <style>
-  .hero {
-    position: relative;
-    overflow: hidden;
-    padding: 7rem 2rem 6rem;
-    text-align: center;
+  .hero { text-align: center; padding-top: clamp(56px, 9vw, 104px); overflow: hidden; }
+  .hero .lead { max-width: 640px; margin: 20px auto 28px; }
+  .hero .actions { justify-content: center; }
+  .engine { position: relative; width: min(100%, 1180px); aspect-ratio: 16 / 10; margin: clamp(8px, 2vw, 24px) auto 0; }
+  .engine img, .engine :global(iframe) { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; object-fit: contain; }
+  .engine img { transition: opacity 0.5s; }
+  .engine :global(iframe) { opacity: 0; pointer-events: none; transition: opacity 0.5s; }
+  .engine:global(.live) img { opacity: 0; }
+  .engine:global(.live) :global(iframe) { opacity: 1; }
+
+  .agent { padding-block: clamp(56px, 9vw, 112px); }
+  .split { display: grid; grid-template-columns: 1.25fr 1fr; gap: 40px 80px; align-items: center; }
+  .agent .lead { margin: 18px 0 22px; }
+  .figures { display: grid; gap: 28px; }
+  .figures dt { color: var(--muted); }
+  .figures dd { font-size: clamp(2.6rem, 5.4vw, 4rem); font-weight: 650; letter-spacing: -0.045em; line-height: 1.1; font-variant-numeric: tabular-nums; }
+  .figures small { font-size: 0.42em; letter-spacing: -0.02em; color: var(--muted); }
+
+  .tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .tile { background: var(--soft); border-radius: 28px; padding: clamp(28px, 4vw, 48px); display: flex; flex-direction: column; align-items: flex-start; }
+  .tile h2:not(.title) { font-size: clamp(1.6rem, 2.7vw, 2.1rem); margin-bottom: 12px; }
+  .tile > p:not(.lead) { color: var(--muted); }
+  .tile > .more { margin-top: auto; }
+
+  .helios { grid-column: 1 / -1; background: #000; color: #f5f5f7; display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 24px; overflow: hidden; }
+  .helios .lead { color: #a1a1a6; margin: 16px 0 20px; }
+  .status { font-size: 14px; color: #a1a1a6; }
+  .helios svg { width: 100%; height: auto; mask-image: radial-gradient(closest-side, #000 60%, transparent); }
+  .pulse { transform-box: fill-box; transform-origin: center; }
+  @media (prefers-reduced-motion: no-preference) {
+    .pulse { animation: pulse 2.6s ease-out infinite; }
+    @keyframes pulse { from { transform: scale(0.6); opacity: 1; } to { transform: scale(5); opacity: 0; } }
   }
 
-  .hero-bg {
-    position: absolute;
-    inset: 0;
-    background: radial-gradient(ellipse 80% 60% at 50% 0%, rgba(108,138,255,0.15) 0%, transparent 70%);
-    pointer-events: none;
+  .parse { width: 100%; margin: 28px 0; }
+  blockquote { background: var(--action); color: #fff; border-radius: 20px 20px 6px 20px; padding: 12px 18px; margin-left: auto; width: fit-content; max-width: 88%; }
+  .parse dl { background: #fff; border-radius: 18px; margin-top: 14px; padding: 4px 18px; }
+  .parse dl div { display: flex; justify-content: space-between; padding: 10px 0; }
+  .parse dl div + div { border-top: 1px solid #e8e8ed; }
+  .parse dt { color: var(--muted); }
+  .parse dd { font-weight: 600; }
+
+  .matrix { width: 100%; margin: 28px 0; display: grid; gap: 14px; }
+  .matrix div { display: grid; grid-template-columns: 64px repeat(5, 1fr); gap: 10px; align-items: center; }
+  .matrix i { height: 58px; border-radius: 14px; background: #ff9f0a; }
+  .matrix div:nth-child(2) i { background: #ff6b3d; }
+  .matrix div:nth-child(3) i { background: #d6336c; }
+  .matrix span { font-size: 15px; font-weight: 600; }
+
+  .solar { grid-column: 1 / -1; align-items: center; text-align: center; background: linear-gradient(#dff0ff, #fdf3dc); padding-block: clamp(56px, 8vw, 96px); }
+  .solar .title { max-width: 760px; }
+  .solar .lead { max-width: 600px; margin: 18px 0 22px; color: #494950; }
+
+  .contact { text-align: center; padding-block: clamp(80px, 11vw, 140px); }
+  .contact .actions { justify-content: center; margin-top: 26px; }
+
+  @media (max-width: 760px) {
+    .split, .tiles, .helios { grid-template-columns: minmax(0, 1fr); }
+    .engine { aspect-ratio: 1; }
+    .tile { border-radius: 22px; }
   }
-
-  .hero-inner { position: relative; max-width: 700px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; gap: 1.25rem; }
-
-  .eyebrow { color: var(--accent); font-size: 0.95rem; font-weight: 500; }
-
-  h1 { font-size: clamp(2rem, 5vw, 3.5rem); font-weight: 800; line-height: 1.15; letter-spacing: -0.03em; }
-  h1 span { color: var(--accent); }
-
-  .sub { color: var(--muted); font-size: 1.1rem; line-height: 1.7; max-width: 520px; }
-
-  .cta { display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center; }
-
-  .btn-primary {
-    background: var(--accent); color: #fff;
-    padding: 0.75rem 1.75rem; border-radius: 8px;
-    text-decoration: none; font-weight: 600; font-size: 0.95rem;
-    transition: opacity 0.2s;
-  }
-  .btn-primary:hover { opacity: 0.85; }
-
-  .btn-ghost {
-    border: 1px solid var(--border); color: var(--text);
-    padding: 0.75rem 1.75rem; border-radius: 8px;
-    text-decoration: none; font-weight: 500; font-size: 0.95rem;
-    transition: border-color 0.2s;
-  }
-  .btn-ghost:hover { border-color: var(--accent-dim); }
-
-  .featured { padding: 4rem 2rem 6rem; }
-  .container { max-width: 1100px; margin: 0 auto; }
-
-  h2 { font-size: 1.5rem; font-weight: 700; margin-bottom: 2rem; }
-
-  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1.25rem; }
-
-  .see-all { margin-top: 2rem; text-align: center; }
-  .see-all a { color: var(--accent); text-decoration: none; font-size: 0.95rem; }
-  .see-all a:hover { text-decoration: underline; }
 </style>

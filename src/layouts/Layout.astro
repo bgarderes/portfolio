@@ -1,11 +1,25 @@
 ---
+import '@fontsource-variable/inter';
+import '../styles/global.css';
+
 interface Props {
   title?: string;
   description?: string;
 }
 
-const { title = 'Baptiste Garderes', description = 'Engineering portfolio' } = Astro.props;
+const {
+  title = 'Baptiste Garderes',
+  description = 'Baptiste Garderes is a mechanical engineering student at UC Riverside who builds hardware, software and AI tools.',
+} = Astro.props;
 const base = import.meta.env.BASE_URL;
+const path = Astro.url.pathname;
+const links = [
+  { label: 'Projects', href: `${base}projects/` },
+  { label: 'About', href: `${base}about/` },
+];
+// Both hosts point search engines and link previews at the Cloudflare address.
+const canonical = new URL(path.slice(base.length), Astro.site);
+const image = new URL('engine.png', Astro.site);
 ---
 
 <!doctype html>
@@ -13,74 +27,52 @@ const base = import.meta.env.BASE_URL;
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="description" content={description} />
-    <link rel="icon" type="image/svg+xml" href={`${base}favicon.svg`} />
     <title>{title}</title>
-    <style is:global>
-      *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-      :root {
-        --bg: #0f1117;
-        --surface: #1a1d27;
-        --border: #2a2d3a;
-        --accent: #6c8aff;
-        --accent-dim: #3d4f99;
-        --text: #e2e8f0;
-        --muted: #8892a4;
-        --font: 'Inter', system-ui, sans-serif;
-      }
-
-      html { font-family: var(--font); background: var(--bg); color: var(--text); scroll-behavior: smooth; }
-
-      body { min-height: 100vh; display: flex; flex-direction: column; }
-
-      nav {
-        position: sticky; top: 0; z-index: 100;
-        display: flex; align-items: center; justify-content: space-between;
-        padding: 1rem 2rem;
-        background: rgba(15, 17, 23, 0.85);
-        backdrop-filter: blur(12px);
-        border-bottom: 1px solid var(--border);
-      }
-
-      .nav-brand { font-weight: 700; font-size: 1.1rem; text-decoration: none; color: var(--text); letter-spacing: -0.02em; }
-      .nav-brand span { color: var(--accent); }
-
-      .nav-links { display: flex; gap: 2rem; list-style: none; }
-      .nav-links a { color: var(--muted); text-decoration: none; font-size: 0.9rem; transition: color 0.2s; }
-      .nav-links a:hover { color: var(--text); }
-
-      main { flex: 1; }
-
-      footer {
-        padding: 2rem;
-        text-align: center;
-        color: var(--muted);
-        font-size: 0.85rem;
-        border-top: 1px solid var(--border);
-      }
-
-      @media (max-width: 600px) {
-        nav { padding: 1rem; }
-        .nav-links { gap: 1rem; }
-      }
-    </style>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#ffffff" />
+    <link rel="icon" type="image/svg+xml" href={`${base}favicon.svg`} />
+    <link rel="canonical" href={canonical} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content={image} />
+    <meta name="twitter:card" content="summary_large_image" />
   </head>
   <body>
-    <nav>
-      <a class="nav-brand" href={base}><span>B</span>aptiste Garderes</a>
-      <ul class="nav-links">
-        <li><a href={base}>Home</a></li>
-        <li><a href={`${base}projects`}>Projects</a></li>
-        <li><a href={`${base}about`}>About</a></li>
-        <li><a href="https://github.com/bgarderes" target="_blank" rel="noopener">GitHub</a></li>
-      </ul>
-    </nav>
-    <main>
-      <slot />
-    </main>
+    <header>
+      <nav class="wrap" aria-label="Main">
+        <a class="name" href={base}>Baptiste Garderes</a>
+        <ul>
+          {links.map(l => <li><a href={l.href} aria-current={path.startsWith(l.href.slice(0, -1)) ? 'page' : undefined}>{l.label}</a></li>)}
+          <li class="gh"><a href="https://github.com/bgarderes">GitHub</a></li>
+        </ul>
+      </nav>
+    </header>
+    <main><slot /></main>
     <footer>
-      &copy; {new Date().getFullYear()} Baptiste Garderes &mdash; Built with Astro &amp; hosted on GitHub Pages
+      <div class="wrap">
+        <p>&copy; {new Date().getFullYear()} Baptiste Garderes</p>
+        <ul>
+          <li><a href="https://github.com/bgarderes">GitHub</a></li>
+          <li><a href="https://www.linkedin.com/in/baptistegarderes">LinkedIn</a></li>
+          <li><a href="mailto:baptistegarderes@gmail.com">Email</a></li>
+        </ul>
+      </div>
     </footer>
   </body>
 </html>
+
+<style>
+  header { position: sticky; top: 0; z-index: 10; background: rgb(255 255 255 / 0.8); backdrop-filter: saturate(180%) blur(20px); -webkit-backdrop-filter: saturate(180%) blur(20px); }
+  nav { height: 52px; display: flex; align-items: center; justify-content: space-between; gap: 20px; font-size: 14px; white-space: nowrap; }
+  nav ul { display: flex; gap: clamp(18px, 4vw, 34px); }
+  nav a { color: var(--ink); opacity: 0.8; padding-block: 12px; }
+  nav a:hover, nav a[aria-current] { opacity: 1; text-decoration: none; }
+  nav a[aria-current] { font-weight: 600; }
+  .name { font-weight: 600; opacity: 1; font-size: 16px; }
+  footer { background: var(--soft); color: var(--muted); font-size: 13px; padding-block: 22px; }
+  footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px 24px; }
+  footer ul { display: flex; gap: 24px; }
+  footer a { color: var(--ink); }
+  @media (max-width: 460px) { .gh { display: none; } }
+</style>
