@@ -4,7 +4,7 @@ My personal site: engineering projects, background and contact links.
 
 **Live site: [portfolio.bgarderes.workers.dev](https://portfolio.bgarderes.workers.dev)**
 
-Built with [Astro](https://astro.build) as a static site and hosted on Cloudflare. A copy is also deployed to GitHub Pages by GitHub Actions on every push to `main`.
+Built with [Astro](https://astro.build) as a static site and hosted on Cloudflare. Every push to `main` deploys it there and also updates a copy on GitHub Pages.
 
 ## Run it locally
 
@@ -19,7 +19,9 @@ npm run dev
 
 ## Deploy to Cloudflare
 
-Sign in once with `npx wrangler login`, then:
+Cloudflare Workers Builds deploys every push to `main`, using `npm run build:cloudflare` to build and `npx wrangler deploy` to publish.
+
+To deploy by hand instead, sign in once with `npx wrangler login`, then:
 
 ```powershell
 npm run deploy
