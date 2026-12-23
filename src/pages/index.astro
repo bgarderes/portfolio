@@ -81,7 +81,8 @@ const parsed = [
       <div class="copy">
         <h2 class="title">Helios</h2>
         <p class="lead">Southern California, live on one map. Flights, earthquakes, wildfires, road closures, air quality and rain radar, with phone alerts for the places I care about.</p>
-        <p class="status">Private project, in progress</p>
+        <p class="status">In progress</p>
+        <a class="more" href="https://github.com/bgarderes/helios">View the code</a>
       </div>
       <svg viewBox="0 0 520 420" aria-hidden="true" fill="none">
         <g stroke="#fff" stroke-opacity=".13">
@@ -189,6 +190,8 @@ const parsed = [
   .helios { grid-column: 1 / -1; background: #000; color: #f5f5f7; display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 24px; overflow: hidden; }
   .helios .lead { color: #a1a1a6; margin: 16px 0 20px; }
   .status { font-size: 14px; color: #a1a1a6; }
+  .helios .status { margin-bottom: 14px; }
+  .helios .more { color: #2997ff; }
   .helios svg { width: 100%; height: auto; mask-image: radial-gradient(closest-side, #000 60%, transparent); }
   .pulse { transform-box: fill-box; transform-origin: center; }
   @media (prefers-reduced-motion: no-preference) {

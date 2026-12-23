@@ -30,8 +30,9 @@ export const currentProjects: Project[] = [
   },
   {
     title: 'Helios',
-    description: 'A private live map of Southern California that brings free public data into one view: flights, earthquakes, traffic cameras, road closures, wildfires, air quality and rain radar, with phone alerts for saved places. In progress.',
+    description: 'A live map of Southern California that brings free public data into one view: flights, earthquakes, traffic cameras, road closures, wildfires, air quality and rain radar, with phone alerts for saved places. In progress.',
     tags: ['TypeScript', 'Node.js', 'MapLibre', 'Cloudflare Workers'],
+    github: 'https://github.com/bgarderes/helios',
   },
   {
     title: 'Engine Agent',
